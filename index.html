@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173e33">
+  <meta name="description" content="클릭하고 쓰는 나만의 초록 칠판. 네 가지 분필과 지우개로 생각을 정리하고 이미지로 저장하세요.">
+  <title>초록칠판 · 생각이 머무는 곳</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="./"><span class="brand-mark">초</span> 초록칠판 <span class="brand-en">CHALKBOARD</span></a><span class="tagline">생각이 머무는 곳</span><button id="save" class="primary">↓ <span>판서 저장</span></button></header>
+  <main>
+    <div class="intro"><div><span class="eyebrow">YOUR SPACE TO THINK</span><h1>오늘의 생각을 펼쳐보세요.</h1><p>칠판의 원하는 곳을 클릭하고, 바로 써보세요.</p></div><span id="status" role="status" aria-live="polite">입력 준비</span></div>
+    <section class="workspace" aria-label="판서 작업 공간">
+      <div class="toolbar" role="toolbar" aria-label="판서 도구">
+        <div class="tool-group"><button id="textTool" class="tool active" aria-pressed="true" title="텍스트 입력"><b>T</b> 텍스트</button><button id="eraser" class="tool" aria-pressed="false" title="드래그해서 일부 지우기">▱ 지우개</button></div>
+        <span class="divider"></span><div class="colors" role="group" aria-label="분필 색상"><span class="label">분필</span><button class="swatch selected" data-color="#f6f5e9" style="--color:#f6f5e9" aria-label="흰색 분필" aria-pressed="true"></button><button class="swatch" data-color="#86c9ff" style="--color:#86c9ff" aria-label="파란색 분필" aria-pressed="false"></button><button class="swatch" data-color="#ffe28a" style="--color:#ffe28a" aria-label="노란색 분필" aria-pressed="false"></button><button class="swatch" data-color="#ffa8c7" style="--color:#ffa8c7" aria-label="핑크색 분필" aria-pressed="false"></button></div>
+        <span class="divider"></span><label class="size-label" for="size">글자 크기 <select id="size"><option value="28">작게 · 28</option><option value="40" selected>보통 · 40</option><option value="56">크게 · 56</option><option value="72">아주 크게 · 72</option></select></label><label class="erase-size" for="radius" hidden>지우개 <input id="radius" type="range" min="10" max="100" value="35" aria-label="지우개 크기"></label>
+        <div class="toolbar-end"><button id="undo" class="tool" disabled title="실행 취소 (Ctrl+Z)">↶ <span>실행 취소</span></button><button id="clear" class="tool danger">⌫ <span>전체 지우기</span></button></div>
+      </div>
+      <div class="frame"><div id="board" class="board"><canvas id="canvas" width="1600" height="900" aria-label="초록 칠판. 클릭해서 텍스트를 입력하세요." tabindex="0"></canvas><div id="welcome"><span class="little-star">✧</span><h2>여기서, 생각을 시작해요.</h2><p>어디든 클릭하면 그 자리가 첫 줄이 됩니다.</p><span class="handline"></span></div><textarea id="editor" aria-label="칠판에 입력할 텍스트" spellcheck="false" hidden></textarea><div id="cursor" hidden></div></div><div class="tray"><span class="chalk white"></span><span class="chalk blue"></span><span class="chalk yellow"></span><span class="chalk pink"></span><span class="felt"></span></div></div>
+      <div class="board-footer"><span id="hint">클릭하여 입력 · Enter 줄바꿈 · Ctrl+Enter 입력 완료</span><span>1600 × 900 <span class="footer-dot">·</span> 이 기기에 자동 저장</span></div>
+    </section>
+    <footer><span>빈 칠판 위에, 무한한 가능성.</span><span>흰색 · 파랑 · 노랑 · 핑크</span></footer>
+  </main>
+  <dialog id="clearDialog"><h2>칠판을 깨끗이 지울까요?</h2><p>필요한 판서는 먼저 이미지로 저장해 주세요.<br>지운 뒤에는 실행 취소로 되돌릴 수 있어요.</p><div><button id="cancelClear" class="tool">취소</button><button id="confirmClear" class="primary">전체 지우기</button></div></dialog>
+  <script src="app.js"></script>
+</body></html>
